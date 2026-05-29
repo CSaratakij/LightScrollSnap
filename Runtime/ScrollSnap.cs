@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
+using UnityEngine.UIElements;
 using UnityEngine.EventSystems;
 
 namespace LightScrollSnap
@@ -193,7 +194,9 @@ namespace LightScrollSnap
 
             _scrollPos = scrollbar.value;
             UpdateNearest();
-            if (Input.GetMouseButton(0))
+
+            var leftMouseButtonPressed = InputHelper.MouseButtonPressed(MouseButton.LeftMouse);
+            if (leftMouseButtonPressed)
             {
                 ClearSmoothScrolling();
                 _snapping = false;
